@@ -254,7 +254,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
     if(!currentUser)return;
     var snapshot=JSON.parse(JSON.stringify(st));
     saveQueue=saveQueue.then(async function(){
-      var r=await supabase.from('user_data').upsert({user_id:currentUser.id,data:snapshot,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+      var r=await supabase.from('dados_do_usuário').upsert({user_id:currentUser.id,data:snapshot,updated_at:new Date().toISOString()},{onConflict:'user_id'});
       if(r.error)console.error('Erro ao sincronizar dados:',r.error.message);
     }).catch(function(e){console.error('Erro ao sincronizar dados:',e)});
   }
@@ -465,7 +465,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
   $('date').value=today();
   async function startApp(user){
     currentUser=user;
-    var result=await supabase.from('user_data').select('data').eq('user_id',user.id).maybeSingle();
+    var result=await supabase.from('dados_do_usuário').select('data').eq('user_id',user.id).maybeSingle();
     if(result.error){showLogin('Erro ao carregar seus dados. Atualize a página e tente novamente.');console.error(result.error);return;}
     if(result.data&&result.data.data){
       var remote=result.data.data;
